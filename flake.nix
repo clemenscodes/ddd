@@ -50,6 +50,7 @@
             ./rustfmt.toml
             ./clippy.toml
             ./deny.toml
+            ./crates/stack/domain_driven_design/rustfmt.toml
           ];
         };
 
@@ -77,6 +78,14 @@
 
         cargoTest = craneLib.cargoTest (commonArgs // {inherit cargoArtifacts;});
 
+        cargoCheckNoStandardLibrary = craneLib.mkCargoDerivation (commonArgs
+          // {
+            pname = "ddd-no-standard-library";
+            cargoArtifacts = null;
+            doInstallCargoArtifacts = false;
+            buildPhaseCargoCommand = "cargo check --locked --target wasm32v1-none --package stack_domain_driven_design_core";
+          });
+
         # These blocks sit at the root of a dependency chain that ends in a
         # product that is sold, so the license of anything they drag along is a
         # build failure rather than something to notice later. There is nothing
@@ -94,7 +103,7 @@
         };
 
         checks = {
-          inherit ddd cargoFmt cargoClippy cargoTest cargoDeny;
+          inherit ddd cargoFmt cargoClippy cargoTest cargoCheckNoStandardLibrary cargoDeny;
         };
 
         devShells.default = pkgs.mkShell {

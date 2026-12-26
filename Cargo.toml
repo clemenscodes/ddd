@@ -1,12 +1,25 @@
 [workspace]
 resolver = "2"
-members = ["crates/ddd"]
+members = [
+  "crates/stack/domain_driven_design/adapter/repository/memory",
+  "crates/stack/domain_driven_design/core",
+]
 
 [workspace.package]
 authors = ["clemenscodes"]
 edition = "2024"
 license = "MIT"
 version = "0.4.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.dependencies]
+stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
+stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync"] }
+wasm-bindgen-futures = "=0.4.80"
 
 [profile.release]
 codegen-units = 16

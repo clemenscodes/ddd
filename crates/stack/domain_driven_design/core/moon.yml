@@ -1,0 +1,46 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'stack_domain_driven_design_core'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'domain_driven_design', 'nostd']
+
+tasks:
+  cargo/compilation/web_assembly:
+    toolchain: 'system'
+    command: 'cargo check --release --locked --target wasm32v1-none --package $project'
+    env:
+      CARGO_TARGET_DIR: '$workspaceRoot/target/moon/compilation'
+    options:
+      envOverride: true
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs: []
+
+  nix/build/compilation/web_assembly:
+    toolchain: 'system'
+    options:
+      runInCI: false
+    command: 'nix build --no-link --print-build-logs .#checks.x86_64-linux.compilation-web_assembly-$project'
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:flake'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs: []
+
+  pure:
+    deps:
+      - '~:nix/build/compilation/web_assembly'
+
+  ci:
+    deps:
+      - '~:cargo/compilation/web_assembly'
