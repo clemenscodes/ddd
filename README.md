@@ -5,18 +5,18 @@ repository is their one source: a project links the crates and contains no copy 
 
 | Crate | Path |
 |---|---|
-| `stack_domain_driven_design_core` | `crates/stack/domain_driven_design/core` |
-| `stack_domain_driven_design_adapter_repository_memory` | `crates/stack/domain_driven_design/adapter/repository/memory` |
+| `domain_driven_design_core` | `crates/domain_driven_design/core` |
+| `domain_driven_design_adapter_repository_memory` | `crates/domain_driven_design/adapter/repository/memory` |
 
 ## Usage
 
 ```toml
 [workspace.dependencies]
-stack_domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
-stack_domain_driven_design_adapter_repository_memory = { git = "https://github.com/clemenscodes/ddd" }
+domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+domain_driven_design_adapter_repository_memory = { git = "https://github.com/clemenscodes/ddd" }
 ```
 
-`Cargo.lock` pins the commit, and `cargo update --package stack_domain_driven_design_core` moves it.
+`Cargo.lock` pins the commit, and `cargo update --package domain_driven_design_core` moves it.
 
 Each crate defines its terms in `vocabulary.toml`. The gates of the Rust harness read that file from
 the linked crate, so a project speaks these terms without defining them again. The book
@@ -27,5 +27,5 @@ that every crate of the graph names the same traits:
 
 ```toml
 [patch."https://github.com/clemenscodes/ddd"]
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
+domain_driven_design_core = { path = "crates/domain_driven_design/core" }
 ```

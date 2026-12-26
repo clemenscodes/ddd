@@ -1,0 +1,18 @@
+[package]
+name = "domain_driven_design_core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The building blocks of domain driven design as traits."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+tokio.workspace = true
