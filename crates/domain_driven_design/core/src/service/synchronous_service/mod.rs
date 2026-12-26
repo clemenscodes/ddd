@@ -31,29 +31,71 @@ pub trait SynchronousService<Aggregate: AggregateRoot>: ApplicationService {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
+    use crate::aggregate_root::tests::fixture::Aggregate;
+    use crate::identifier::tests::fixture::Identity;
     use crate::repository::Aggregates;
     use crate::repository::Identities;
-    use crate::tests::fixture;
+    use crate::repository::tests::fixture::ChannelRepository;
+    use crate::repository::tests::fixture::ErrorRepository;
+    use crate::repository::tests::fixture::RequestError;
+    use crate::service::tests::fixture::Command;
+
+    pub(crate) mod fixture {
+        use crate::aggregate_root::tests::fixture::Aggregate;
+        use crate::application_service::ApplicationService;
+        use crate::layer::ApplicationLayer;
+        use crate::layer::Layer;
+        use crate::repository::SynchronousRepository;
+
+        #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
+        pub(crate) struct SynchronousService<RepositoryType> {
+            repository: RepositoryType,
+        }
+
+        impl<RepositoryType> From<RepositoryType> for SynchronousService<RepositoryType> {
+            fn from(repository: RepositoryType) -> Self {
+                Self { repository }
+            }
+        }
+
+        impl<RepositoryType> Layer for SynchronousService<RepositoryType> {
+            type Layer = ApplicationLayer;
+        }
+
+        impl<RepositoryType> ApplicationService for SynchronousService<RepositoryType> {}
+
+        impl<RepositoryType: SynchronousRepository<Aggregate>>
+            crate::service::SynchronousService<Aggregate> for SynchronousService<RepositoryType>
+        {
+            type Repository = RepositoryType;
+
+            fn repository(&self) -> &Self::Repository {
+                match self {
+                    Self { repository } => repository,
+                }
+            }
+        }
+    }
 
     #[test]
     fn a_dispatch_changes_the_repository_aggregate_and_returns_the_outcome() {
         let identifier: u32 = 1;
-        let identity = fixture::Identity::from(identifier);
-        let aggregate = fixture::Aggregate::from(identity);
+        let identity = Identity::from(identifier);
+        let aggregate = Aggregate::from(identity);
         let aggregate_sequence = [aggregate];
-        let synchronous_repository = fixture::repository::Repository::from_iter(aggregate_sequence);
+        let synchronous_repository = ChannelRepository::from_iter(aggregate_sequence);
         let service_repository = synchronous_repository.clone();
-        let synchronous_service = fixture::service::SynchronousService::from(service_repository);
-        let command = fixture::service::Command;
+        let synchronous_service = fixture::SynchronousService::from(service_repository);
+        let command = Command;
         let dispatch = Dispatch::from((identity, command));
 
         let outcome = synchronous_service.try_dispatch_command(dispatch);
 
         let aggregate_outcome = synchronous_repository.try_read_aggregate(&identity);
         let value_object: u32 = 1;
-        let repository_aggregate = fixture::Aggregate::from((identity, value_object));
+        let repository_aggregate = Aggregate::from((identity, value_object));
         let outcome_expectation = Ok(value_object);
         assert_eq!(outcome, outcome_expectation);
         let aggregate_outcome_expectation = Ok(repository_aggregate);
@@ -63,12 +105,10 @@ mod tests {
     #[test]
     fn a_dispatch_to_an_identity_the_repository_does_not_keep_is_an_error() {
         let identifier: u32 = 9;
-        let identity = fixture::Identity::from(identifier);
-        let synchronous_repository = fixture::repository::Repository::default();
-        let synchronous_service = fixture::service::SynchronousService::from(
-            synchronous_repository,
-        );
-        let command = fixture::service::Command;
+        let identity = Identity::from(identifier);
+        let synchronous_repository = ChannelRepository::default();
+        let synchronous_service = fixture::SynchronousService::from(synchronous_repository);
+        let command = Command;
         let dispatch = Dispatch::from((identity, command));
 
         let outcome = synchronous_service.try_dispatch_command(dispatch);
@@ -81,12 +121,12 @@ mod tests {
     #[test]
     fn a_dispatch_leaves_every_aggregate_with_another_identity_as_it_was() {
         let identifier_sequence: [u32; 2] = [1, 2];
-        let identity_sequence = identifier_sequence.map(fixture::Identity::from);
-        let aggregate_sequence = identity_sequence.map(fixture::Aggregate::from);
-        let synchronous_repository = fixture::repository::Repository::from_iter(aggregate_sequence);
+        let identity_sequence = identifier_sequence.map(Identity::from);
+        let aggregate_sequence = identity_sequence.map(Aggregate::from);
+        let synchronous_repository = ChannelRepository::from_iter(aggregate_sequence);
         let service_repository = synchronous_repository.clone();
-        let synchronous_service = fixture::service::SynchronousService::from(service_repository);
-        let command = fixture::service::Command;
+        let synchronous_service = fixture::SynchronousService::from(service_repository);
+        let command = Command;
         let [identity, ..] = identity_sequence;
         let dispatch = Dispatch::from((identity, command));
 
@@ -95,7 +135,7 @@ mod tests {
         let identities = Identities::from_iter(identity_sequence);
         let aggregates = synchronous_repository.try_read_aggregates(&identities);
         let value_object: u32 = 1;
-        let repository_aggregate = fixture::Aggregate::from((identity, value_object));
+        let repository_aggregate = Aggregate::from((identity, value_object));
         let [.., aggregate] = aggregate_sequence;
         let repository_aggregate_sequence = [repository_aggregate, aggregate];
         let expectation = Aggregates::from_iter(repository_aggregate_sequence);
@@ -108,15 +148,15 @@ mod tests {
     #[test]
     fn a_dispatch_the_repository_fails_on_is_an_error() {
         let identifier: u32 = 1;
-        let identity = fixture::Identity::from(identifier);
-        let error_repository = fixture::ErrorRepository;
-        let synchronous_service = fixture::service::SynchronousService::from(error_repository);
-        let command = fixture::service::Command;
+        let identity = Identity::from(identifier);
+        let error_repository = ErrorRepository;
+        let synchronous_service = fixture::SynchronousService::from(error_repository);
+        let command = Command;
         let dispatch = Dispatch::from((identity, command));
 
         let outcome = synchronous_service.try_dispatch_command(dispatch);
 
-        let repository_error = fixture::RequestError;
+        let repository_error = RequestError;
         let error = RepositoryError::Repository {
             error: repository_error,
         };

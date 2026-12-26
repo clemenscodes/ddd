@@ -5,8 +5,6 @@ mod request;
 
 pub use error::MemoryRepositoryError;
 
-use request::Request;
-use spawner::Spawner;
 use domain_driven_design_core::adapter::Adapter;
 use domain_driven_design_core::aggregate_root::AggregateRoot;
 use domain_driven_design_core::command::Command;
@@ -15,6 +13,8 @@ use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
 use domain_driven_design_core::port::{DrivenPort, Port};
 use domain_driven_design_core::repository;
 use domain_driven_design_core::repository::{Addition, Aggregates, Identities};
+use request::Request;
+use spawner::Spawner;
 
 type RepositoryError<Identity> = repository::RepositoryError<Identity, MemoryRepositoryError>;
 use std::collections::BTreeMap;
@@ -340,6 +340,8 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::spawner::tests::fixture::runtime_factory;
+    use crate::spawner::tests::helper::try_create_spawner;
     use domain_driven_design_core::change::Change;
     use domain_driven_design_core::entity::Entity;
     use domain_driven_design_core::identifier::Identifier;
@@ -351,7 +353,7 @@ mod tests {
     use std::task::{Context, Poll, Waker};
     use tokio::runtime::{Builder, Runtime};
 
-    pub(super) mod fixture {
+    mod fixture {
         use super::*;
 
         #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
@@ -422,10 +424,6 @@ mod tests {
             }
         }
 
-        pub(crate) fn runtime_factory() -> Runtime {
-            Builder::new_current_thread().build().unwrap()
-        }
-
         pub(super) fn thread_runtime_factory() -> Runtime {
             Builder::new_multi_thread()
                 .worker_threads(1)
@@ -439,16 +437,12 @@ mod tests {
         }
     }
 
-    pub(super) mod helper {
+    mod helper {
         use super::*;
 
         pub(super) async fn try_create_repository()
         -> Result<fixture::ProductRepository, TryCurrentError> {
             Repository::try_from(())
-        }
-
-        pub(crate) async fn try_create_spawner() -> Result<Spawner, TryCurrentError> {
-            Spawner::try_from(())
         }
 
         pub(super) fn poll_future<FutureType: Future>(
@@ -463,7 +457,7 @@ mod tests {
 
     #[test]
     fn an_aggregate_added_under_a_free_identity_is_an_insertion_and_is_read_back() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let product = fixture::product_factory(1);
         let &identity = product.identity();
@@ -482,8 +476,8 @@ mod tests {
 
     #[test]
     fn repositories_from_a_shared_spawner_keep_their_aggregates_apart() {
-        let runtime = fixture::runtime_factory();
-        let spawner_future = helper::try_create_spawner();
+        let runtime = runtime_factory();
+        let spawner_future = try_create_spawner();
         let spawner = runtime.block_on(spawner_future).unwrap();
         let first_repository: fixture::ProductRepository = Repository::from(&spawner);
         let last_repository: fixture::ProductRepository = Repository::from(&spawner);
@@ -506,7 +500,7 @@ mod tests {
 
     #[test]
     fn an_aggregate_added_under_an_identity_the_repository_keeps_is_a_collision() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let product = fixture::product_factory(1);
         let first_addition_future = repository.try_add_aggregate(&product);
@@ -525,7 +519,7 @@ mod tests {
 
     #[test]
     fn a_repository_reads_the_aggregates_it_keeps_by_their_identities() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let product = fixture::product_factory(1);
         let &identity = product.identity();
@@ -548,7 +542,7 @@ mod tests {
 
     #[test]
     fn a_dispatch_changes_the_aggregate_with_its_identity_and_yields_its_outcome() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let product = fixture::product_factory(1);
         let &identity = product.identity();
@@ -569,7 +563,7 @@ mod tests {
 
     #[test]
     fn a_dispatch_to_an_identity_the_repository_does_not_keep_is_an_absence() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let identity = fixture::identity_factory(9);
         let product_entry = fixture::ProductEntry;
@@ -585,7 +579,7 @@ mod tests {
 
     #[test]
     fn a_deleted_aggregate_is_yielded_and_kept_no_longer() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let product = fixture::product_factory(1);
         let &identity = product.identity();
@@ -658,7 +652,7 @@ mod tests {
 
     #[test]
     fn a_repository_ends_its_actor_once_its_last_handle_is_dropped() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let repository_copy = repository.clone();
         drop(repository);
@@ -674,7 +668,7 @@ mod tests {
 
     #[test]
     fn a_synchronous_request_to_a_stopped_actor_is_an_error() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         drop(runtime);
         let identity = fixture::identity_factory(1);
@@ -705,10 +699,10 @@ mod tests {
 
     #[test]
     fn a_request_to_an_actor_whose_runtime_stopped_is_an_error() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         drop(runtime);
-        let request_runtime = fixture::runtime_factory();
+        let request_runtime = runtime_factory();
         let identity = fixture::identity_factory(1);
         let product_entry = fixture::ProductEntry;
         let dispatch = Dispatch::from((identity, product_entry));
@@ -731,7 +725,7 @@ mod tests {
 
     #[test]
     fn a_request_whose_requester_stopped_waiting_leaves_the_repository_serving() {
-        let runtime = fixture::runtime_factory();
+        let runtime = runtime_factory();
         let repository = fixture::repository_factory(&runtime);
         let identity = fixture::identity_factory(1);
         let request_future = repository.try_read_aggregate(&identity);

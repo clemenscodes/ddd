@@ -16,9 +16,20 @@ pub trait Layer {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
-    use crate::tests::fixture;
+
+    pub(crate) mod fixture {
+        use crate::layer::DomainLayer;
+        use crate::layer::Layer;
+
+        #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
+        pub(crate) struct DomainEvent;
+
+        impl Layer for DomainEvent {
+            type Layer = DomainLayer;
+        }
+    }
 
     #[test]
     fn a_domain_layer_type_names_the_domain_layer_as_its_layer() {

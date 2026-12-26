@@ -86,13 +86,14 @@ impl<LeftSpecification, RightSpecification> Not
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::tests::fixture;
+    use crate::specification::tests::fixture::Acceptance;
+    use crate::specification::tests::fixture::Rejection;
 
     #[test]
     fn a_conjunction_accepts_a_candidate_its_specifications_both_accept() {
         let candidate: u32 = 5;
-        let left_specification = fixture::Acceptance;
-        let right_specification = fixture::Acceptance;
+        let left_specification = Acceptance;
+        let right_specification = Acceptance;
         let conjunction = Conjunction::from((left_specification, right_specification));
 
         let candidate_decision = conjunction.decide_acceptance(&candidate);
@@ -104,8 +105,8 @@ mod tests {
     #[test]
     fn a_conjunction_rejects_a_candidate_its_right_specification_rejects() {
         let candidate: u32 = 9;
-        let left_specification = fixture::Acceptance;
-        let right_specification = fixture::Rejection;
+        let left_specification = Acceptance;
+        let right_specification = Rejection;
         let conjunction = Conjunction::from((left_specification, right_specification));
 
         let candidate_decision = conjunction.decide_acceptance(&candidate);
@@ -117,8 +118,8 @@ mod tests {
     #[test]
     fn a_conjunction_rejects_a_candidate_its_left_specification_rejects() {
         let candidate: u32 = 1;
-        let left_specification = fixture::Rejection;
-        let right_specification = fixture::Acceptance;
+        let left_specification = Rejection;
+        let right_specification = Acceptance;
         let conjunction = Conjunction::from((left_specification, right_specification));
 
         let candidate_decision = conjunction.decide_acceptance(&candidate);
@@ -129,9 +130,9 @@ mod tests {
 
     #[test]
     fn a_conjunction_and_a_specification_are_a_conjunction_joining_both() {
-        let left_specification = fixture::Acceptance;
-        let right_specification = fixture::Rejection;
-        let next_specification = fixture::Acceptance;
+        let left_specification = Acceptance;
+        let right_specification = Rejection;
+        let next_specification = Acceptance;
         let conjunction = Conjunction::from((left_specification, right_specification));
 
         let specification = conjunction & next_specification;
@@ -142,9 +143,9 @@ mod tests {
 
     #[test]
     fn a_conjunction_or_a_specification_is_a_disjunction_joining_both() {
-        let left_specification = fixture::Acceptance;
-        let right_specification = fixture::Rejection;
-        let next_specification = fixture::Acceptance;
+        let left_specification = Acceptance;
+        let right_specification = Rejection;
+        let next_specification = Acceptance;
         let conjunction = Conjunction::from((left_specification, right_specification));
 
         let specification = conjunction | next_specification;
@@ -155,8 +156,8 @@ mod tests {
 
     #[test]
     fn a_negated_conjunction_is_a_negation_wrapping_it() {
-        let left_specification = fixture::Acceptance;
-        let right_specification = fixture::Rejection;
+        let left_specification = Acceptance;
+        let right_specification = Rejection;
         let conjunction = Conjunction::from((left_specification, right_specification));
 
         let specification = !conjunction;

@@ -72,12 +72,13 @@ impl<InnerSpecification> Not for Negation<InnerSpecification> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::tests::fixture;
+    use crate::specification::tests::fixture::Acceptance;
+    use crate::specification::tests::fixture::Rejection;
 
     #[test]
     fn a_negation_accepts_a_candidate_its_inner_specification_rejects() {
         let candidate: u32 = 5;
-        let inner_specification = fixture::Rejection;
+        let inner_specification = Rejection;
         let negation = Negation::from(inner_specification);
 
         let candidate_decision = negation.decide_acceptance(&candidate);
@@ -89,7 +90,7 @@ mod tests {
     #[test]
     fn a_negation_rejects_a_candidate_its_inner_specification_accepts() {
         let candidate: u32 = 15;
-        let inner_specification = fixture::Acceptance;
+        let inner_specification = Acceptance;
         let negation = Negation::from(inner_specification);
 
         let candidate_decision = negation.decide_acceptance(&candidate);
@@ -100,8 +101,8 @@ mod tests {
 
     #[test]
     fn a_negation_and_a_specification_are_a_conjunction_joining_both() {
-        let inner_specification = fixture::Rejection;
-        let next_specification = fixture::Acceptance;
+        let inner_specification = Rejection;
+        let next_specification = Acceptance;
         let negation = Negation::from(inner_specification);
 
         let specification = negation & next_specification;
@@ -112,8 +113,8 @@ mod tests {
 
     #[test]
     fn a_negation_or_a_specification_is_a_disjunction_joining_both() {
-        let inner_specification = fixture::Rejection;
-        let next_specification = fixture::Acceptance;
+        let inner_specification = Rejection;
+        let next_specification = Acceptance;
         let negation = Negation::from(inner_specification);
 
         let specification = negation | next_specification;
@@ -124,7 +125,7 @@ mod tests {
 
     #[test]
     fn a_negated_negation_is_a_negation_wrapping_it() {
-        let inner_specification = fixture::Rejection;
+        let inner_specification = Rejection;
         let negation = Negation::from(inner_specification);
 
         let specification = !negation;

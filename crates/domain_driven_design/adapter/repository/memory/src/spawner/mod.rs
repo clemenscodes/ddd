@@ -62,11 +62,27 @@ impl TryFrom<()> for Spawner {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
-    use crate::tests::fixture;
-    use crate::tests::helper;
     use tokio::sync::oneshot;
+
+    pub(crate) mod fixture {
+        use tokio::runtime::Builder;
+        use tokio::runtime::Runtime;
+
+        pub(crate) fn runtime_factory() -> Runtime {
+            Builder::new_current_thread().build().unwrap()
+        }
+    }
+
+    pub(crate) mod helper {
+        use crate::spawner::Spawner;
+        use tokio::runtime::TryCurrentError;
+
+        pub(crate) async fn try_create_spawner() -> Result<Spawner, TryCurrentError> {
+            Spawner::try_from(())
+        }
+    }
 
     #[test]
     fn a_spawner_runs_its_task_on_the_current_runtime() {
