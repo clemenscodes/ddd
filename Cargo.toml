@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
-  "crates/domain_driven_design/adapter/repository/memory",
+  "crates/domain_driven_design/infrastructure/repository/memory",
   "crates/domain_driven_design/core",
 ]
 
@@ -16,7 +16,7 @@ publish = false
 unsafe_code = "forbid"
 
 [workspace.dependencies]
-domain_driven_design_adapter_repository_memory = { path = "crates/domain_driven_design/adapter/repository/memory" }
+domain_driven_design_infrastructure_repository_memory = { path = "crates/domain_driven_design/infrastructure/repository/memory" }
 domain_driven_design_core = { path = "crates/domain_driven_design/core" }
 tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync"] }
 wasm-bindgen-futures = "=0.4.80"

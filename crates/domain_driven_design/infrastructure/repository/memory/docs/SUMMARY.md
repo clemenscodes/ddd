@@ -1,6 +1,6 @@
 # Summary
 
-[domain_driven_design_adapter_repository_memory](./README.md)
+[domain_driven_design_infrastructure_repository_memory](./README.md)
 
 - [The request](./request/README.md)
 - [The spawner](./spawner/README.md)

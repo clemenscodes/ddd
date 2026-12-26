@@ -1,5 +1,5 @@
 [package]
-name = "domain_driven_design_adapter_repository_memory"
+name = "domain_driven_design_infrastructure_repository_memory"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

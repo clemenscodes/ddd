@@ -6,14 +6,14 @@ repository is their one source: a project links the crates and contains no copy 
 | Crate | Path |
 |---|---|
 | `domain_driven_design_core` | `crates/domain_driven_design/core` |
-| `domain_driven_design_adapter_repository_memory` | `crates/domain_driven_design/adapter/repository/memory` |
+| `domain_driven_design_infrastructure_repository_memory` | `crates/domain_driven_design/infrastructure/repository/memory` |
 
 ## Usage
 
 ```toml
 [workspace.dependencies]
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
-domain_driven_design_adapter_repository_memory = { git = "https://github.com/clemenscodes/ddd" }
+domain_driven_design_infrastructure_repository_memory = { git = "https://github.com/clemenscodes/ddd" }
 ```
 
 `Cargo.lock` pins the commit, and `cargo update --package domain_driven_design_core` moves it.

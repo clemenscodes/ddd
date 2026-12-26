@@ -1,4 +1,4 @@
-# domain_driven_design_adapter_repository_memory
+# domain_driven_design_infrastructure_repository_memory
 
 The one repository in memory of every family: the adapter that fills the ports `Repository` and
 `SynchronousRepository` of `domain_driven_design_core` for the aggregates of one kind, generic over

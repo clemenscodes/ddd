@@ -31,7 +31,7 @@
 "Runtime Handle" = "The handle of the runtime of tokio the actor of a repository runs on."
 "Spawn Task" = "Spawn the task of an actor on the runtime of its platform."
 "Spawner" = "What spawns the task of the actor of a repository on the runtime of its platform."
-"Domain Driven Design Adapter Repository Memory" = "The crate domain_driven_design_adapter_repository_memory, the one repository in memory of every family."
+"Domain Driven Design Infrastructure Repository Memory" = "The crate domain_driven_design_infrastructure_repository_memory, the one repository in memory of every family."
 "Stored Aggregate" = "The aggregate a repository keeps under its identity."
 "Task" = "The task of the actor of a repository."
 "Task Handle" = "The handle of a spawned task, which the actor drops because the task ends with its last request sender."

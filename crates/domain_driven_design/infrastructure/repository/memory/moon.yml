@@ -1,6 +1,6 @@
 $schema: '../../../../../../.moon/cache/schemas/project.json'
 
-id: 'domain_driven_design_adapter_repository_memory'
+id: 'domain_driven_design_infrastructure_repository_memory'
 language: 'rust'
 stack: 'systems'
 layer: 'library'
