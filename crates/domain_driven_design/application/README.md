@@ -1,4 +1,4 @@
-# domain_driven_design_core
+# domain_driven_design_application
 
 The building blocks of domain driven design as traits, so that "this is an aggregate root",
 "this is a domain event" and "this type belongs to the infrastructure" are facts the compiler

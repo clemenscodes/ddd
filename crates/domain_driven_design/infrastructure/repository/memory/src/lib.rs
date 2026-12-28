@@ -5,14 +5,14 @@ mod request;
 
 pub use error::MemoryRepositoryError;
 
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::aggregate_root::AggregateRoot;
-use domain_driven_design_core::command::Command;
-use domain_driven_design_core::dispatch::Dispatch;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
-use domain_driven_design_core::repository;
-use domain_driven_design_core::repository::{Addition, Aggregates, Identities};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::aggregate_root::AggregateRoot;
+use domain_driven_design_application::command::Command;
+use domain_driven_design_application::dispatch::Dispatch;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
+use domain_driven_design_application::repository;
+use domain_driven_design_application::repository::{Addition, Aggregates, Identities};
 use request::Request;
 use spawner::Spawner;
 
@@ -342,12 +342,12 @@ mod tests {
     use super::*;
     use crate::spawner::tests::fixture::runtime_factory;
     use crate::spawner::tests::helper::try_create_spawner;
-    use domain_driven_design_core::change::Change;
-    use domain_driven_design_core::entity::Entity;
-    use domain_driven_design_core::identifier::Identifier;
-    use domain_driven_design_core::layer::{ApplicationLayer, DomainLayer};
-    use domain_driven_design_core::repository::Repository as _;
-    use domain_driven_design_core::value_object::ValueObject;
+    use domain_driven_design_application::change::Change;
+    use domain_driven_design_application::entity::Entity;
+    use domain_driven_design_application::identifier::Identifier;
+    use domain_driven_design_application::layer::{ApplicationLayer, DomainLayer};
+    use domain_driven_design_application::repository::Repository as _;
+    use domain_driven_design_application::value_object::ValueObject;
     use std::future::Future;
     use std::pin::pin;
     use std::task::{Context, Poll, Waker};

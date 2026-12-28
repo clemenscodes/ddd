@@ -1,5 +1,5 @@
 use core::future::Future;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
 #[cfg(not(target_arch = "wasm32"))]
 use tokio::runtime::Handle;
 use tokio::runtime::TryCurrentError;

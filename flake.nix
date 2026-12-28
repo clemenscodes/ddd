@@ -83,7 +83,7 @@
             pname = "ddd-no-standard-library";
             cargoArtifacts = null;
             doInstallCargoArtifacts = false;
-            buildPhaseCargoCommand = "cargo check --locked --target wasm32v1-none --package domain_driven_design_core";
+            buildPhaseCargoCommand = "cargo check --locked --target wasm32v1-none --package domain_driven_design_application";
           });
 
         # These blocks sit at the root of a dependency chain that ends in a

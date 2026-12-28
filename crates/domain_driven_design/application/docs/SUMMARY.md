@@ -1,6 +1,6 @@
 # Summary
 
-[domain_driven_design_core](./README.md)
+[domain_driven_design_application](./README.md)
 
 - [Kinds of enforcement](./layer/README.md)
 - [Specifications](./specification/README.md)

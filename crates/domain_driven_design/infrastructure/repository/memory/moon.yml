@@ -7,4 +7,4 @@ layer: 'library'
 tags: ['crate', 'domain_driven_design', 'infrastructure']
 
 dependsOn:
-  - 'domain_driven_design_core'
+  - 'domain_driven_design_application'

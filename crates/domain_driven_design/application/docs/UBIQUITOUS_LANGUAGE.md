@@ -12,8 +12,8 @@
 | Aggregates | The aggregates a repository reads for several identities, in their order. |
 | Anti Corruption Layer | A translation at the boundary of a bounded context that keeps a foreign model out of its own model. |
 | Append Event | To add an event at the end of an event store. |
-| Application Layer | The layer of the application, whose services drive the domain through its ports and own the order of the steps. |
-| Application Service | A service of the application layer, which drives the domain through its ports. |
+| Application Layer | The layer of the application, whose services drive the domain, own the order of the steps and publish every port of the bounded context. |
+| Application Service | A service of the application layer, which drives the domain. |
 | Blueprint | What a factory creates its product out of. |
 | Bounded Context | The boundary within which one model and its language apply. |
 | Bus | The event bus, and the module of it. |
@@ -33,9 +33,9 @@
 | Dispatch | A command together with the identity of the aggregate a service dispatches it to and a repository changes by it, and the module of it. |
 | Dispatch Command | To deliver a command to what it changes and return its outcome, as a command handler does, and as a service does with a dispatch, by handing the dispatch to its repository, which changes the aggregate of its identity by its command in one step. |
 | Domain | The part of the world a model describes, the layer that contains that model and nothing else, and the module of the domain event and the domain service. |
-| Domain Driven Design Core | The crate domain_driven_design_core, the building blocks of domain-driven design as traits. |
+| Domain Driven Design Application | The crate domain_driven_design_application, the building blocks of domain-driven design as traits. |
 | Domain Event | An event of the domain layer, a fact of the domain that happened. |
-| Domain Layer | The layer of the domain, its model, the rules of its business and its ports. |
+| Domain Layer | The layer of the domain, its model and the rules of its business. |
 | Domain Service | An operation of the domain layer that belongs to no entity and to no value object. |
 | Driven Port | A port the domain calls to reach the world, which only an adapter fills. |
 | Driving Port | A port the presentation calls to drive the application. |

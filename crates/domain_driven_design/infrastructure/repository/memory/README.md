@@ -1,7 +1,7 @@
 # domain_driven_design_infrastructure_repository_memory
 
 The one repository in memory of every family: the adapter that fills the ports `Repository` and
-`SynchronousRepository` of `domain_driven_design_core` for the aggregates of one kind, generic over
+`SynchronousRepository` of `domain_driven_design_application` for the aggregates of one kind, generic over
 their identity and the aggregate. Every family keeps its aggregates in it, so no family keeps a copy
 of its own. Its adapter is
 `Repository<Identity, Aggregate>` in its `lib.rs`, the handle of an actor that keeps the aggregates by
